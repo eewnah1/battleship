@@ -2,6 +2,8 @@
 
 A complete, polished, browser-playable Battleship game built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS**. Play a full game against a Hunt/Target AI on a 10×10 grid, entirely in the browser.
 
+**Play online:** https://dist-zbxggkxf.devinapps.com
+
 ## Features
 
 - **Ship placement phase**: place ships by clicking cells, rotate, randomize, reset, and confirm.
