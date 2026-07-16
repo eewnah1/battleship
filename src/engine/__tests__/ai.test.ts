@@ -61,6 +61,34 @@ describe('HuntTargetAI', () => {
     expect(dist).not.toBe(1);
   });
 
+  test('remaining ship size map is cleaned up after a sink', () => {
+    const ai = new HuntTargetAI([2, 3], 'hard');
+
+    // Sink the size-2 ship immediately at the top-left corner.
+    const first = { row: 0, col: 0 };
+    ai.update({ position: first, outcome: 'hit' });
+    const second = { row: 0, col: 1 };
+    ai.update({
+      position: second,
+      outcome: 'sunk',
+      sunkShipCells: [first, second],
+    });
+
+    // The size-2 ship is gone, so parity should now use the remaining size-3.
+    const move = ai.nextMove();
+    expect((move.row + move.col) % 3).toBe(0);
+  });
+
+  test('throws when no unknown cells remain', () => {
+    const ai = new HuntTargetAI([2], 'hard');
+    for (let row = 0; row < 10; row++) {
+      for (let col = 0; col < 10; col++) {
+        ai.update({ position: { row, col }, outcome: 'miss' });
+      }
+    }
+    expect(() => ai.nextMove()).toThrow('AI has no remaining unknown cells');
+  });
+
   test('easy AI is weaker and does not use parity', () => {
     const ai = new HuntTargetAI([2], 'easy');
     let parityCount = 0;

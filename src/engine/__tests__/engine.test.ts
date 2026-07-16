@@ -85,6 +85,15 @@ describe('Board engine', () => {
     expect(remainingShips([ship], afterSecond.board)).toEqual([]);
   });
 
+  test('isShipSunk requires cells to be marked sunk, not merely hit', () => {
+    const ship = makeShip('Destroyer', 2, { row: 0, col: 0 }, 'horizontal');
+    const board = buildBoard([ship]);
+    const afterFirst = applyShot(board, [ship], { row: 0, col: 0 });
+    expect(afterFirst.board[0][0].status).toBe('hit');
+    expect(isShipSunk(afterFirst.board, ship)).toBe(false);
+    expect(remainingShips([ship], afterFirst.board)).toEqual(['Destroyer']);
+  });
+
   test('randomFleet creates a full valid fleet', () => {
     const ships = randomFleet(FLEET);
     expect(ships).toHaveLength(FLEET.length);
