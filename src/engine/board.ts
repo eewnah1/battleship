@@ -159,10 +159,7 @@ export function findShipById(ships: Ship[], shipId: string): Ship | undefined {
 }
 
 export function isShipSunk(board: Board, ship: Ship): boolean {
-  return shipCells(ship).every((pos) => {
-    const cell = getCell(board, pos);
-    return cell?.status === 'sunk' || cell?.status === 'hit';
-  });
+  return shipCells(ship).every((pos) => getCell(board, pos)?.status === 'sunk');
 }
 
 export function applyShot(
@@ -204,9 +201,7 @@ export function applyShot(
   }
 
   const cells = shipCells(ship);
-  const allHit = cells.every(
-    (pos) => getCell(next, pos)?.status === 'hit' || getCell(next, pos)?.status === 'sunk'
-  );
+  const allHit = cells.every((pos) => getCell(next, pos)?.status === 'hit');
 
   if (allHit) {
     for (const pos of cells) {

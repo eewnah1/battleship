@@ -104,6 +104,9 @@ export class HuntTargetAI {
     }
 
     const unknown = this.unknownCells();
+    if (unknown.length === 0) {
+      throw new Error('AI has no remaining unknown cells; internal status is inconsistent');
+    }
 
     if (this.difficulty === 'easy') {
       return this.pickRandom(unknown);
@@ -156,7 +159,14 @@ export class HuntTargetAI {
 
       const length = result.sunkShipCells.length;
       const count = this.remainingShips.get(length) || 0;
-      if (count > 0) this.remainingShips.set(length, count - 1);
+      if (count > 0) {
+        const next = count - 1;
+        if (next === 0) {
+          this.remainingShips.delete(length);
+        } else {
+          this.remainingShips.set(length, next);
+        }
+      }
 
       this.hitStack = this.hitStack.filter(
         (p) => !result.sunkShipCells!.some((s) => s.row === p.row && s.col === p.col)
